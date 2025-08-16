@@ -1,0 +1,6 @@
+@the_wild_oasisAPI_HostAddress = http://localhost:5041
+
+GET {{the_wild_oasisAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "the-wild-oasisAPI", "the-wild-oasisAPI\the-wild-oasisAPI.csproj", "{697D30AF-53E9-41F5-9089-F5C66132A304}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "the-wild-oasisBuisness", "the-wild-oasisBuisness\the-wild-oasisBuisness.csproj", "{EA879D87-5188-4D8B-9D72-AC9D95562249}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "the-wild-oasisDataAccess", "the-wild-oasisDataAccess\the-wild-oasisDataAccess.csproj", "{5501B1EF-ADFB-4730-8B93-9230D6DFC963}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{E49CC3DC-5B2F-47F4-AC31-1B9768DFC02A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{697D30AF-53E9-41F5-9089-F5C66132A304}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{697D30AF-53E9-41F5-9089-F5C66132A304}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{697D30AF-53E9-41F5-9089-F5C66132A304}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{697D30AF-53E9-41F5-9089-F5C66132A304}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA879D87-5188-4D8B-9D72-AC9D95562249}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA879D87-5188-4D8B-9D72-AC9D95562249}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA879D87-5188-4D8B-9D72-AC9D95562249}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA879D87-5188-4D8B-9D72-AC9D95562249}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5501B1EF-ADFB-4730-8B93-9230D6DFC963}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5501B1EF-ADFB-4730-8B93-9230D6DFC963}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5501B1EF-ADFB-4730-8B93-9230D6DFC963}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5501B1EF-ADFB-4730-8B93-9230D6DFC963}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E49CC3DC-5B2F-47F4-AC31-1B9768DFC02A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E49CC3DC-5B2F-47F4-AC31-1B9768DFC02A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E49CC3DC-5B2F-47F4-AC31-1B9768DFC02A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E49CC3DC-5B2F-47F4-AC31-1B9768DFC02A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3BF96ABE-D36A-4318-913E-C32C7723FBF2}
+	EndGlobalSection
+EndGlobal
