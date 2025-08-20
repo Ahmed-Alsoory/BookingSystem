@@ -1,0 +1,13 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.vshost.*
+.vspscc
+.vssscc
+.vsz
+.vbproj.user
+*.resharper
+*.bak

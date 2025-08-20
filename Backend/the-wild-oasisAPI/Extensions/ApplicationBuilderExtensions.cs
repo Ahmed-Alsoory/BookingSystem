@@ -21,7 +21,7 @@ namespace CRUDExample.Extensions
                 
             }
 
-
+            app.UseMiddleware<ProtocolCheckMiddleware>();
             app.UseMiddleware<ExceptionHandlingMiddleware>();
 
             if (env.IsDevelopment())
