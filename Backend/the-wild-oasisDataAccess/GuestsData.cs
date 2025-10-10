@@ -51,22 +51,23 @@ namespace the_wild_oasisDataAccess
             return null;
         }
 
-        public static async Task< int> AddNewGuest( string FullName ,string Email,string NationalID,string Natoinalty)
+        public static async Task< int> AddNewGuest(GuestDTO guest)
         {
             using (SqlConnection connection = new SqlConnection(DataAccessSetup.ConnectionString))
             {
                 using (SqlCommand command = new SqlCommand("SP_AddNewGuest", connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
-                    command.Parameters.AddWithValue("@FullName", FullName);
-                    command.Parameters.AddWithValue("@Email", Email);
-                    command.Parameters.AddWithValue("@NationalID", NationalID);
-                    command.Parameters.AddWithValue("@Natoinalty", Natoinalty);
+                    command.Parameters.AddWithValue("@FullName",guest.FullName);
+                    command.Parameters.AddWithValue("@Email", guest.Email);
+                    command.Parameters.AddWithValue("@NationalID", guest.NationalID);
+                    command.Parameters.AddWithValue("@Natoinalty", guest.Natoinalty);
                     SqlParameter parameter = new SqlParameter("id", SqlDbType.Int);
                     parameter.Direction = ParameterDirection.ReturnValue;
                     command.Parameters.Add(parameter);
                     try
                     {
+                       
                         await connection.OpenAsync();
                         await command.ExecuteNonQueryAsync();
                         return Convert.ToInt32(parameter.Value);

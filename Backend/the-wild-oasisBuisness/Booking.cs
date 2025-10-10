@@ -45,5 +45,9 @@ namespace the_wild_oasisBuisness
         {
             return await BookingsData.GetBookingDateAfterTodayByCabinID(CabinID);
         }
+        public static async Task<bool> CheckBookingConflict(int CabinID, DateTime StartDate, DateTime EndDate)
+        {
+            return await BookingsData.CheckBookingConflict(CabinID, StartDate, EndDate);   
+        }
     }
 }

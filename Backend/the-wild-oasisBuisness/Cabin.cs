@@ -12,7 +12,7 @@ namespace the_wild_oasisBuisness
 
         public CabinDTO CDTO { get {
                 return (new CabinDTO(this.CabinID, this.Name, this.MaxCapacity, this.RegularPrice,
-            this.Discount, this.Description, this.ImagePath));
+            this.Discount,this.PriceAfterDiscount, this.Description, this.ImagePath));
             } }
 
         public short CabinID { get; set; }
@@ -23,8 +23,11 @@ namespace the_wild_oasisBuisness
         public byte MaxCapacity { get; set; }
         [Range(0.01, double.MaxValue, ErrorMessage = "يجب أن يكون السعر المنتظم أكبر من 0.")]
         public float RegularPrice { get; set; }
-        [Range(0, 1, ErrorMessage = "يجب أن يكون الخصم بين 0 و 1.")]
-        public float Discount { get; set; }
+        [Range(0, 100, ErrorMessage = "يجب أن يكون الخصم بين 0 و 100.")]
+        public byte Discount { get; set; }
+
+        public float PriceAfterDiscount { get; set; }
+
         [StringLength(500, ErrorMessage = "يجب أن يكون الوصف أقل من 500 حرف.")]
         public string? Description { get; set; }
         [Url(ErrorMessage = "يجب أن يكون مسار الصورة عنوان URL صالح.")]

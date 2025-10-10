@@ -298,20 +298,27 @@ namespace the_wild_oasisDataAccess
                     command.Parameters.AddWithValue("@BookingStatus", Booking.Status);
                     command.Parameters.AddWithValue("@CabinID", Booking.CabinID);
 
-                    SqlParameter parameter = new SqlParameter("id", SqlDbType.Int);
-                    parameter.Direction = ParameterDirection.ReturnValue;
-                    command.Parameters.Add(parameter);
+                 
 
                     try
                     {
                         await connection.OpenAsync();
-                        await command.ExecuteNonQueryAsync();
-                        return Convert.ToInt16(parameter.Value);
-                    }
-                    catch (SqlException ex) // التقاط أخطاء SQL Server المحددة
-                    {
+                        object bookingIdResult = await command.ExecuteScalarAsync();
 
-                        throw new Exception("An error occurred while retrieving bookings from the database.", ex); // رمي استثناء جديد مع InnerException
+                       
+                        if (bookingIdResult != null && bookingIdResult != DBNull.Value)
+                        {
+                            return Convert.ToInt32(bookingIdResult);
+                        }
+                        else
+                        {
+                 
+                            return 0;
+                        }
+                    }
+                    catch (SqlException ex)
+                    {
+                        throw new Exception(ex.Message, ex);
                     }
                     catch (Exception ex) // التقاط أي استثناءات أخرى
                     {
@@ -340,7 +347,7 @@ namespace the_wild_oasisDataAccess
                         await connection.OpenAsync();
                         using (SqlDataReader reader = await command.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
                                 bookedDateDtos.Add(new BookingDateDto(
                                     Convert.ToDateTime(reader["StartDate"]),
@@ -368,6 +375,76 @@ namespace the_wild_oasisDataAccess
 
             return bookedDateDtos;
         }
-        
+
+        public static async Task<bool> CheckBookingConflict(int CabinID, DateTime StartDate, DateTime EndDate)
+        {
+            using (SqlConnection connection = new SqlConnection(DataAccessSetup.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("SP_isBookingDateNotValid", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    command.Parameters.AddWithValue("@StartDate", StartDate);
+                    command.Parameters.AddWithValue("@EndDate", EndDate);
+                    command.Parameters.AddWithValue("@CabinID", CabinID);
+                    SqlParameter returnValue = new SqlParameter("@ReturnValue", SqlDbType.Int);
+                    returnValue.Direction = ParameterDirection.ReturnValue;
+                    command.Parameters.Add(returnValue);
+
+                    try
+                    {
+                        await connection.OpenAsync();
+                        await command.ExecuteNonQueryAsync();
+                        int result = Convert.ToInt32(command.Parameters["@ReturnValue"].Value);
+                        return result == 1;
+                    }
+                    catch (SqlException ex)
+                    {
+                        throw new Exception("An error occurred while checking for a booking date conflict.", ex);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("An unexpected error occurred in the data access layer.", ex);
+                    }
+                }
+            }
+        }
+
+        public static async Task<bool> ConvertStatus(int BookingID, Status_Booking newStatus)
+        {
+            bool isSucceed = false;
+
+            using (SqlConnection connection = new SqlConnection(DataAccessSetup.ConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand("", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@BookingID", BookingID);
+                    command.Parameters.AddWithValue("@newStatus", newStatus);
+
+                    try
+                    {
+                        await connection.OpenAsync();
+                        isSucceed = await command.ExecuteNonQueryAsync() > 0;
+                    }
+                    catch (SqlException ex) // التقاط أخطاء SQL Server المحددة
+                    {
+
+                        throw new Exception("An error occurred while retrieving bookings from the database.", ex); // رمي استثناء جديد مع InnerException
+                    }
+                    catch (Exception ex) // التقاط أي استثناءات أخرى
+                    {
+
+                        throw new Exception("An unexpected error occurred in the data access layer.", ex); // رمي استثناء جديد مع InnerException
+                    }
+
+                }
+            }
+
+
+
+            return isSucceed;
+        }
+
     }
 }

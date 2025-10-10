@@ -46,7 +46,7 @@ namespace the_wild_oasisBuisness
         }
         async Task< bool> _AddNew()
         {
-            int GuestID = await GuestsData.AddNewGuest(this.FullName,this.Email, this.NationalID, this.Natoinalty);
+            int GuestID = await GuestsData.AddNewGuest(this.GuestDTO);
             return GuestID != -1;
         }
 

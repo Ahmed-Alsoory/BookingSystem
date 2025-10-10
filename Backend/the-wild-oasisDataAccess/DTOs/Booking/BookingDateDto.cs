@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace the_wild_oasisDataAccess.DTOs.Booking
 {
-    public class BookingDateDto
+    public struct BookingDateDto
     {
         [Required(ErrorMessage = "Start Date is required.")]
         [FutureOrPresentDate(ErrorMessage = "Start Date must be today or a future date.")]
@@ -17,7 +17,7 @@ namespace the_wild_oasisDataAccess.DTOs.Booking
         [EndDateGreaterThanStartDate("StartDate", ErrorMessage = "End Date must be greater than the Start Date.")]
         public DateTime EndDate { get; set; }
 
-        public BookingDateDto(DateTime StartDate ,DateTime EndDate)
+        public BookingDateDto(DateTime StartDate, DateTime EndDate)
         {
             this.StartDate = StartDate;
             this.EndDate = EndDate;

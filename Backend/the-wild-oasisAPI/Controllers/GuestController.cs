@@ -42,7 +42,7 @@ namespace the_wild_oasisAPI.Controllers
             if(!await Guest.save())
                 return BadRequest("Guest save failed.");
 
-            return CreatedAtRoute("GetCabinByID", new { GuestID = Guest.GuestDTO.GuestID }, Guest.GuestDTO);
+            return CreatedAtRoute("GetGuestByID", new { GuestID = Guest.GuestDTO.GuestID }, Guest.GuestDTO);
 
         }
     }

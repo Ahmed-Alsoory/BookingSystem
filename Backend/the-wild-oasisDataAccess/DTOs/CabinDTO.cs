@@ -17,15 +17,15 @@ namespace the_wild_oasisDataAccess.DTOs
         public byte MaxCapacity { get; set; }
         [Range(0.01, double.MaxValue, ErrorMessage = "يجب أن يكون السعر المنتظم أكبر من 0.")]
         public float RegularPrice { get; set; }
-        [Range(0, 1, ErrorMessage = "يجب أن يكون الخصم بين 0 و 1.")]
-        public float Discount { get; set; }
+        [Range(0, 100, ErrorMessage = "يجب أن يكون الخصم بين 0 و 100.")]
+        public byte Discount { get; set; }
         [StringLength(500, ErrorMessage = "يجب أن يكون الوصف أقل من 500 حرف.")]
         public string? Description { get; set; }
-        [Url(ErrorMessage = "يجب أن يكون مسار الصورة عنوان URL صالح.")]
 
+        public float PriceAfterDiscount { get; set; }
         public string? ImagePath { get; set; }
 
-        public CabinDTO(short CabinID, string Name, byte MaxCapacity, float RegularPrice, float Discount, string? Description, string? ImagePath)
+        public CabinDTO(short CabinID, string Name, byte MaxCapacity, float RegularPrice, byte Discount,float PriceAfterDiscount, string? Description, string? ImagePath)
         {
             this.CabinID = CabinID;
             this.Name = Name;
@@ -34,6 +34,7 @@ namespace the_wild_oasisDataAccess.DTOs
             this.Discount = Discount;
             this.Description = Description;
             this.ImagePath = ImagePath;
+            this.PriceAfterDiscount = PriceAfterDiscount;
 
         }
     }

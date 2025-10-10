@@ -83,8 +83,14 @@ namespace the_wild_oasisAPI.Controllers
         [HttpPost("AddNewBooking")]
         public async Task <ActionResult> AddNewBooking(BookingAddDTO bookingDTO)
         {
+
+            if (await Booking.CheckBookingConflict(bookingDTO.CabinID, bookingDTO.StartDate, bookingDTO.EndDate))
+            {
+                return BadRequest("the booking date is valid cause ourred confilcted");
+            }
+
             int? id = await Booking.AddNewBooking(bookingDTO);
-            if (id != -1)
+            if (id > 0)
                 return Ok($"add opeartion is successed ID = {id}");
 
             return BadRequest("add opeartion is faild");
@@ -98,9 +104,21 @@ namespace the_wild_oasisAPI.Controllers
             List<BookingDateDto> bookingDate =  await Booking.GetBookingDateAfterTodayByCabinID(CabinID);
             return Ok(bookingDate);
         }
-        
 
-        
+        [HttpGet("CheckBookingConflict")]
+        public  async Task<ActionResult< bool>> CheckBookingConflict(int CabinID, DateTime StartDate, DateTime EndDate)
+        {
+
+            bool isValid =  await Booking.CheckBookingConflict(CabinID, StartDate, EndDate);
+
+            if (isValid)
+                return BadRequest("the booking date is not valid");
+
+            return Ok("the booking date is valid");
+        }
+
+
+
     }
 
 }

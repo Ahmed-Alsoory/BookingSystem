@@ -10,13 +10,14 @@ namespace the_wild_oasisAPI.Controllers
     [ApiController]
     public class CabinController : ControllerBase
     {
-
+        
 
         [HttpGet("GetAllCabins",Name= "GetAllCabins")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task< ActionResult<IEnumerable<CabinDTO>>> GetAllCabin()
         {
+            
             List<CabinDTO> CabinList =await Cabin.GetAllCabins();
             if (CabinList.Count == 0)
             {
@@ -24,6 +25,8 @@ namespace the_wild_oasisAPI.Controllers
             }
             return Ok(CabinList);
         }
+
+        
 
         [HttpGet("GetCabins", Name = "GetCabins")]
         [ProducesResponseType(StatusCodes.Status200OK)]

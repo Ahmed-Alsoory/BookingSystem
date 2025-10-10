@@ -99,8 +99,8 @@ namespace the_wild_oasisDataAccess
                                     (string)reader["Name"],
                                     Convert.ToByte(reader["MaxCapacity"]),
                                     Convert.ToSingle(reader["RegularPrice"]),
-                                    Convert.ToSingle(reader["Discount"]),
-
+                                    Convert.ToByte(reader["Discount"]),
+                                    Convert.ToSingle(reader["PriceAfterDiscount"]),
                                     reader["Description"] != DBNull.Value ? (string)reader["Description"] : null,
                                     reader["ImagePath"] != DBNull.Value ? (string)reader["ImagePath"] : null
                                     );
@@ -264,7 +264,8 @@ namespace the_wild_oasisDataAccess
                                     (string)reader["Name"],
                                     Convert.ToByte(reader["MaxCapacity"]),
                                     Convert.ToSingle(reader["RegularPrice"]),
-                                    Convert.ToSingle(reader["Discount"]),
+                                    Convert.ToByte(reader["Discount"]),
+                                         Convert.ToSingle(reader["PriceAfterDiscount"]),
                                     reader["Description"] != DBNull.Value ? (string)reader["Description"] : null,
                                     reader["ImagePath"] != DBNull.Value ? (string)reader["ImagePath"] : null
                                     ));
@@ -319,7 +320,8 @@ namespace the_wild_oasisDataAccess
                                     (string)reader["Name"],
                                     Convert.ToByte(reader["MaxCapacity"]),
                                     Convert.ToSingle(reader["RegularPrice"]),
-                                    Convert.ToSingle(reader["Discount"]),
+                                    Convert.ToByte(reader["Discount"]),
+                                         Convert.ToSingle(reader["PriceAfterDiscount"]),
                                     reader["Description"] != DBNull.Value ? (string)reader["Description"] : null,
                                     reader["ImagePath"] != DBNull.Value ? (string)reader["ImagePath"] : null
                                     ));
